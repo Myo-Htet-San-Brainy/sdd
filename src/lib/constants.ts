@@ -71,6 +71,24 @@ export const MODULES_AND_PERMISSIONS = {
       displayName: "Delete Sale",
     },
   },
+  INFLOW_GOODS_VOUCHER: {
+    PERMISSION_READ: {
+      name: "INFLOW_GOODS_VOUCHER:READ",
+      displayName: "View Inflow Goods Vouchers",
+    },
+    PERMISSION_CREATE: {
+      name: "INFLOW_GOODS_VOUCHER:CREATE",
+      displayName: "Create Inflow Goods Vouchers",
+    },
+    PERMISSION_UPDATE: {
+      name: "INFLOW_GOODS_VOUCHER:UPDATE",
+      displayName: "Update Inflow Goods Vouchers",
+    },
+    PERMISSION_DELETE: {
+      name: "INFLOW_GOODS_VOUCHER:DELETE",
+      displayName: "Delete Inflow Goods Vouchers",
+    },
+  },
   REPORT: {
     PERMISSION_LOW_STOCK_ALERT: {
       name: "REPORT:LOW_STOCK_ALERT",
@@ -121,6 +139,14 @@ export const globalNavbarData = [
     displayName: "Manage Sales",
     link: "/main/sale",
     requiredPermissions: [MODULES_AND_PERMISSIONS.SALE.PERMISSION_READ.name],
+  },
+  {
+    id: "inflow-goods-vouchers",
+    displayName: "Inflow Vouchers",
+    link: "/main/inflow-goods-vouchers",
+    requiredPermissions: [
+      MODULES_AND_PERMISSIONS.INFLOW_GOODS_VOUCHER.PERMISSION_READ.name,
+    ],
   },
   {
     id: "report",

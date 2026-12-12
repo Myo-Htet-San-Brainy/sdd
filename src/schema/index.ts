@@ -31,3 +31,26 @@ export const userSchema = z.object({
     .transform((val) => val === "true"),
   commissionRate: z.number().min(0),
 });
+
+export const inflowGoodsVoucherSchema = z.object({
+  source: z
+    .string()
+    .trim()
+    .min(1, "Source is required")
+    .max(200, "Source must be 200 characters or fewer"),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid voucher date")
+    .refine((value) => {
+      const date = new Date(`${value}T00:00:00.000Z`);
+      return (
+        !Number.isNaN(date.getTime()) &&
+        date.toISOString().slice(0, 10) === value
+      );
+    }, "Enter a valid voucher date"),
+  amount: z.number().finite().min(0, "Amount must be zero or greater"),
+  paidStatus: z.enum(["PAID", "NO-PAID"]),
+});
+
+export const updateInflowGoodsVoucherSchema =
+  inflowGoodsVoucherSchema.partial();
