@@ -7,6 +7,11 @@ export async function getAllInflowGoodsVouchers() {
   return collection.find({}).sort({ date: -1, _id: -1 }).toArray();
 }
 
+export async function getAllInflowGoodsVoucherSources() {
+  const collection = await getCollection("inflowGoodsVoucher");
+  return collection.distinct("source");
+}
+
 export async function getInflowGoodsVoucherById(id: string) {
   const collection = await getCollection("inflowGoodsVoucher");
   return collection.findOne({ _id: new ObjectId(id) });

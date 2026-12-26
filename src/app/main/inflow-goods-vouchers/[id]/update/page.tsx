@@ -5,6 +5,7 @@ import { MODULES_AND_PERMISSIONS } from "@/lib/constants";
 import { hasPermission } from "@/lib/utils";
 import {
   useGetInflowGoodsVoucher,
+  useGetInflowGoodsVoucherSources,
   useUpdateInflowGoodsVoucherMutation,
 } from "@/query/inflowGoodsVoucher";
 import { useGetMyPermissions } from "@/query/miscellaneous";
@@ -25,6 +26,12 @@ export default function UpdateInflowGoodsVoucherPage() {
     isPending: isLoadingVoucher,
     isError,
   } = useGetInflowGoodsVoucher({ voucherId: id });
+  const {
+    data: availableSources,
+    isFetching: isFetchingSources,
+    isPending: isSourcesPending,
+    isError: isSourcesError,
+  } = useGetInflowGoodsVoucherSources();
   const { mutate, isPending: isUpdating } =
     useUpdateInflowGoodsVoucherMutation();
 
@@ -79,10 +86,31 @@ export default function UpdateInflowGoodsVoucherPage() {
     );
   }
 
+  if (isFetchingSources || isSourcesPending) {
+    return (
+      <div className="min-h-[calc(100vh-72px)] flex items-center justify-center bg-zinc-50">
+        <p className="text-zinc-600 animate-pulse text-center">
+          Preparing voucher form...
+        </p>
+      </div>
+    );
+  }
+
+  if (isSourcesError) {
+    return (
+      <div className="min-h-[calc(100vh-72px)] flex items-center justify-center bg-zinc-50">
+        <p className="text-red-600 text-center text-lg font-medium">
+          Failed to load voucher sources.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <InflowGoodsVoucherForm
       key={voucher._id}
       initialVoucher={voucher}
+      availableSources={availableSources ?? []}
       submitLabel="Update Voucher"
       isSubmitting={isUpdating}
       onSubmit={(payload) =>

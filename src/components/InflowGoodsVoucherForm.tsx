@@ -5,7 +5,6 @@ import {
   InflowGoodsVoucherInput,
 } from "@/Interfaces/InflowGoodsVoucher";
 import { SubmitButton } from "@/components/SubmitButton";
-import { useGetInflowGoodsVoucherSources } from "@/query/inflowGoodsVoucher";
 import { inflowGoodsVoucherSchema } from "@/schema";
 import { sortEnglishFirst } from "@/lib/utils";
 import Link from "next/link";
@@ -21,11 +20,13 @@ function getTodayDate() {
 
 export function InflowGoodsVoucherForm({
   initialVoucher,
+  availableSources,
   submitLabel,
   isSubmitting,
   onSubmit,
 }: {
   initialVoucher?: InflowGoodsVoucher;
+  availableSources: string[];
   submitLabel: string;
   isSubmitting: boolean;
   onSubmit: (voucher: InflowGoodsVoucherInput) => void;
@@ -39,11 +40,7 @@ export function InflowGoodsVoucherForm({
     initialVoucher?.paidStatus ?? "NO-PAID"
   );
   const [isNewSource, setIsNewSource] = useState(Boolean(initialVoucher));
-  const {
-    data: availableSources,
-    isError: isSourcesError,
-  } = useGetInflowGoodsVoucherSources();
-  const sources = availableSources ? sortEnglishFirst(availableSources) : [];
+  const sources = sortEnglishFirst(availableSources);
 
   useEffect(() => {
     if (initialVoucher && availableSources?.includes(initialVoucher.source)) {
@@ -118,11 +115,6 @@ export function InflowGoodsVoucherForm({
                 </option>
               ))}
             </select>
-          )}
-          {isSourcesError && (
-            <p className="mt-1 text-sm text-red-600">
-              Could not load existing sources. You can still add a new source.
-            </p>
           )}
           <button
             type="button"

@@ -183,7 +183,7 @@ const ManageProductForm = forwardRef<
       };
     }, []);
 
-    console.log(productMeta);
+    // console.log(productMeta);
 
     return (
       <form

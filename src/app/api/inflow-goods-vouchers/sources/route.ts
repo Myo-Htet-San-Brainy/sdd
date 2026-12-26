@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAllProductsFieldValues } from "@/db/product";
+import { getAllInflowGoodsVoucherSources } from "@/db/inflowGoodsVoucher";
 import { MODULES_AND_PERMISSIONS } from "@/lib/constants";
 import { verifyAnyPermission } from "@/lib/serverUtils";
 
@@ -18,7 +18,7 @@ export async function GET() {
       );
     }
 
-    const values = await getAllProductsFieldValues("source");
+    const values = await getAllInflowGoodsVoucherSources();
     const sources = values.filter(
       (value): value is string => typeof value === "string"
     );
